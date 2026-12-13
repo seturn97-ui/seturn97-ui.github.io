@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>날씨와 하루 - 날씨와 캘린더를 한눈에</title>
+  <meta property="og:title" content="날씨와 하루">
+  <meta property="og:description" content="날씨와 일정을 한 화면에서">
+  <meta property="og:image" content="https://play-lh.googleusercontent.com/suRMVDtpc5GwLiCn6Xs4fOodW9w_t4e-BE5ca8eRmX-LleFscvVTW-Cp1H9zW5VSsLAtZEZnZZX2NUaFcjcZ3g=w512">
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system, "Noto Sans KR", sans-serif; background:linear-gradient(180deg,#e8f1ff 0%,#fff6f0 100%); background-attachment:fixed; color:#2f3550; text-align:center; word-break:keep-all; }
+    main { max-width:480px; margin:0 auto; padding:40px 20px 48px; }
+    .icon { width:96px; height:96px; border-radius:22px; box-shadow:0 8px 20px rgba(60,80,140,.18); }
+    h1 { margin-top:16px; font-size:28px; }
+    .lead { margin-top:8px; font-size:16px; color:#5b6280; }
+    .btns { margin-top:24px; }
+    .btn { display:block; margin-top:12px; padding:16px; border-radius:16px; font-size:17px; font-weight:700; text-decoration:none; background:#4f7fd9; color:#fff; }
+    .btn.ios { background:#2f3550; }
+    .shots { display:flex; gap:12px; overflow-x:auto; margin:32px -20px 0; padding:0 20px 12px; scroll-snap-type:x mandatory; }
+    .shots img { height:420px; width:auto; border-radius:18px; box-shadow:0 6px 18px rgba(60,80,140,.15); scroll-snap-align:center; }
+    ul { list-style:none; margin-top:24px; }
+    li { margin-top:10px; padding:16px; background:#fff; border-radius:14px; font-size:15px; box-shadow:0 4px 12px rgba(60,80,140,.08); }
+    footer { margin-top:32px; font-size:12px; color:#8a90a8; }
+  </style>
+</head>
+<body>
+<main>
+  <img class="icon" src="https://play-lh.googleusercontent.com/suRMVDtpc5GwLiCn6Xs4fOodW9w_t4e-BE5ca8eRmX-LleFscvVTW-Cp1H9zW5VSsLAtZEZnZZX2NUaFcjcZ3g=w240" alt="날씨와 하루 아이콘">
+  <h1>날씨와 하루</h1>
+  <p class="lead">오늘 날씨와 내 일정을 한 화면에서</p>
+
+  <div class="btns" id="btns">
+    <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=com.seturn97.weathercalendar">Google Play에서 받기</a>
+    <a class="btn ios" id="ios" href="#" hidden>App Store에서 받기</a>
+  </div>
+
+  <div class="shots">
+    <img src="https://play-lh.googleusercontent.com/0Aa_u52Fi6zMws0brJJrBMeWZk5TfiDB_DIR8EcI-x2qQVnDwveLBPg5ure8WnFN5jmjsJkRtehJV0mcKV-fHIA=h840" alt="앱 화면 1">
+    <img src="https://play-lh.googleusercontent.com/cnJF7lGC1U8KR52-_pQF5h9a3Q6QZie48dSv_a0LCGTAkW3n02zAZcZ0Z2JJXZLvgtZErwIl8T_VF-QxbwNINA=h840" alt="앱 화면 2">
+    <img src="https://play-lh.googleusercontent.com/1EnbojEjJ8otuWQuoYHAZvXnQaJKqxBNEfCWKI6f-DHazdVnvZao1faynLG2WcwhS9YdvA-LNx6uNqybXMZmFBs=h840" alt="앱 화면 3">
+    <img src="https://play-lh.googleusercontent.com/mR3FKSSrlYvvTqCNk3PRrDrhoW5DLOZ4vaTkLlA0L6XTF-zJro3eoyQKNACg6ZVmgeqYQnfzSCzWnBawnLocIMM=h840" alt="앱 화면 4">
+  </div>
+
+  <ul>
+    <li>📅 삼성·구글 캘린더를 그대로 연동</li>
+    <li>👨‍👩‍👧 가족·연인·직원과 일정 공유</li>
+    <li>🌸 계절과 시간에 따라 바뀌는 화면</li>
+  </ul>
+
+  <footer>Channy Studio</footer>
+</main>
+
+<script>
+  // 아이폰 앱스토어 주소를 따옴표 안에 붙여넣으면 버튼이 나타납니다
+  var IOS_URL = "";
+
+  var ua = navigator.userAgent;
+  var android = document.getElementById("android");
+  var ios = document.getElementById("ios");
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+  if (IOS_URL) { ios.href = IOS_URL; ios.hidden = false; }
+
+  // 안드로이드: 플레이스토어 앱을 직접 호출
+  if (isAndroid) {
+    android.href = "intent://details?id=com.seturn97.weathercalendar#Intent;scheme=market;package=com.android.vending;end";
+    ios.hidden = true;
+  }
+  // 아이폰: 앱스토어 버튼만 표시
+  if (isIOS && IOS_URL) { android.hidden = true; }
+</script>
+<style>[hidden] { display:none !important; }</style>
+</body>
+</html>
